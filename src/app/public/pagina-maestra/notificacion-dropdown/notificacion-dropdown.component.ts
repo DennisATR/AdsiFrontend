@@ -43,8 +43,9 @@ export class NotificacionDropdownComponent implements OnInit, OnChanges {
       this.notificacionExpandidaId = id;
       if (event && event.currentTarget) {
         const el = event.currentTarget as HTMLElement;
+        const card = el.closest('.notification-card') as HTMLElement | null;
         setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          (card ?? el).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, 60);
       }
     }
